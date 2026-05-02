@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>10 способов использования Нанобанана</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #13131a;
+    --card: #1a1a24;
+    --accent: #c8ff00;
+    --accent2: #7b5cff;
+    --accent3: #ff5c8a;
+    --text: #f0f0f8;
+    --muted: #7a7a99;
+    --border: rgba(200,255,0,0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Golos Text', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    padding: 80px 40px 60px;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -120px; left: 50%; transform: translateX(-50%);
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(123,92,255,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-label {
+    display: inline-block;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 28px;
+  }
+
+  .hero h1 {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(32px, 6vw, 64px);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, #fff 40%, var(--accent2) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero h1 span {
+    background: linear-gradient(90deg, var(--accent) 0%, #a0ff50 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: 17px;
+    color: var(--muted);
+    max-width: 560px;
+    margin: 0 auto 48px;
+    line-height: 1.6;
+  }
+
+  .hero-divider {
+    width: 60px;
+    height: 2px;
+    background: var(--accent);
+    margin: 0 auto;
+  }
+
+  /* GRID */
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+    margin-top: 48px;
+  }
+
+  /* CARD */
+  .card {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 20px;
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(200,255,0,0.25);
+  }
+
+  .card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent2), var(--accent));
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+
+  .card:hover::after { opacity: 1; }
+
+  .card-num {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 2px;
+    margin-bottom: 14px;
+    opacity: 0.7;
+  }
+
+  .card-icon {
+    font-size: 32px;
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  .card h2 {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    line-height: 1.3;
+    color: var(--text);
+  }
+
+  .card p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.65;
+    margin-bottom: 20px;
+  }
+
+  /* PROMPT BOX */
+  .prompt-box {
+    background: rgba(200,255,0,0.05);
+    border: 1px solid rgba(200,255,0,0.18);
+    border-radius: 12px;
+    padding: 14px 16px;
+    position: relative;
+  }
+
+  .prompt-label {
+    font-size: 9px;
+    font-family: 'Unbounded', sans-serif;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+    opacity: 0.8;
+  }
+
+  .prompt-text {
+    font-size: 13px;
+    color: #d4ffa0;
+    line-height: 1.55;
+    font-style: italic;
+  }
+
+  /* WIDE CARD */
+  .card.wide {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    align-items: start;
+  }
+
+  .card.wide .card-content { }
+
+  .card.wide .prompts-col {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* FOOTER */
+  .footer-note {
+    text-align: center;
+    padding: 40px 24px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    margin-top: 20px;
+  }
+
+  .footer-note p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .footer-note strong {
+    color: var(--accent);
+    font-family: 'Unbounded', sans-serif;
+    font-size: 13px;
+  }
+
+  /* BADGE */
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-family: 'Unbounded', sans-serif;
+    padding: 3px 10px;
+    border-radius: 100px;
+    background: rgba(123,92,255,0.18);
+    color: var(--accent2);
+    border: 1px solid rgba(123,92,255,0.3);
+    margin-bottom: 10px;
+  }
+
+  @media (max-width: 700px) {
+    .hero { padding: 60px 20px 40px; }
+    .card.wide {
+      grid-template-columns: 1fr;
+    }
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-label">Практический гайд</div>
+  <h1>10 способов использования<br><span>Нанобанана</span></h1>
+  <p class="hero-sub">Не просто красивые картинки — реальные рабочие сценарии с готовыми проектами, которые можно взять и попробовать прямо сейчас.</p>
+  <div class="hero-divider"></div>
+</div>
+
+<div class="container">
+  <div class="grid">
+
+    <!-- 1 -->
+    <div class="card">
+      <div class="card-num">01</div>
+      <span class="card-icon">👗</span>
+      <h2>Смена образа и примерка одежды</h2>
+      <p>Загрузите фото модели и фото одежды — нейросеть наденет вещь на человека, сохранив крой, фактуру и цвет. Или перенесите целый образ: одежду, аксессуары и стиль с одного фото на другое.</p>
+      <div class="prompt-box">
+        <div class="prompt-label">промпт — примерка</div>
+        <div class="prompt-text">«Используй изображение модели и изображение платья. Надень платье на модель. Сохрани крой, фактуру, швы и цвет. Внешность модели не менять»</div>
+      </div>
+      <br>
+      <div class="prompt-box">
+        <div class="prompt-label">промпт — полный образ</div>
+        <div class="prompt-text">«Возьми человека со второго изображения и одеть его во всю одежду и аксессуары с первого изображения. Сохрани лицо, покажи полный наряд в едином стильном виде»</div>
+      </div>
+      <br>
+      <div class="prompt-box">
+        <div class="prompt-label">промпт — замена одной детали</div>
+        <div class="prompt-text">«Замени жилетку на куртку со второго фото. Всё остальное оставь как есть»</div>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="card">
+      <div class="card-num">02</div>
+      <span class="card-icon">✏️</span>
+      <h2>Из наброска — в готовый визуал</h2>
+      <p>Любой набросок или эскиз превращается в реалистичную иллюстрацию, дизайн-концепт или рекламный визуал. Рисовать не обязательно — нейросеть дорисует остальное.</p>
+      <p>Работает с: детскими рисунками, эскизами одежды, схемами предметов, каракулями любой степени кривости.</p>
+      <div class="prompt-box">
+        <div class="prompt-label">Промпт</div>
+        <div class="prompt-text">«Превратить в реалистичную иллюстрацию, сохранив форму и основные детали рисунка»</div>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="card">
+      <div class="card-num">03</div>
+      <span class="card-icon">🖼️</span>
+      <h2>Расширение и достройка кадра</h2>
+      <p>Обрезано тело, рука или фон? Нейросеть достраивает то, чего нет в кадре. Также можно конвертировать вертикальный формат в горизонтальный — для обложек, баннеров, YouTube-превью.</p>
+      <div class="prompt-box">
+        <div class="prompt-label">Промпт — достройка</div>
+        <div class="prompt-text">«Сохрани лицо без изменений и аккуратно расширь кадр вокруг него»</div>
+      </div>
+      <br>
+      <div class="prompt-box">
+        <div class="prompt-label">Промпт — смена формата</div>
+        <div class="prompt-text">«Расширь формат 16x9, дострой фон по бокам. Сохрани стиль и атмосферу»</div>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="card">
+      <div class="card-num">04</div>
+      <span class="card-icon">🌐</span>
+      <h2>Перевод текста прямо на изображении</h2>
+      <p>Текст на постере или баннере переводится внутри картинки — без Photoshop. Шрифт, фон, стиль и расположение сохраняются. Удобно для адаптации визуалов под другие языки.</p>
+      <div class="prompt-box">
+        <div class="prompt-label">Промпт</div>
+        <div class="prompt-text">«Переведи весь текст на русский. Сохрани стиль, расположение, цвет и размер текста»</div>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="card">
+      <div class="card-num">05</div>
+      <span class="card-icon">🛋️</span>
+      <h2>Редизайн интерьера</h2>
+      <p>Загрузите фото комнаты и попросите переделать стиль, сменить цвет стен, заменить мебель — получите визуализацию уровня дизайнера за пару минут.</p>
+      <div class="prompt-box">
+        <div class="prompt-label">Промпт — стиль с нуля</div>
+        <div class="prompt-text">«Создай интерьер в стиле минимализм с мебелью и освещением»</div>
+      </div>
+      <br>
+      <div class="prompt-box">
+        <div class="prompt-label">Промпт — точечные правки</div>
+        <div class="prompt-text">«Измени цвет стен на оливковый. Диван сделай коричневый, а стол замени на более современный»</div>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="card">
+      <div class="card-num">06</div>
+      <span class="card-icon">🔩</span>
+      <h2>Exploded View — разборка предмета</h2>
+      <p>Загрузите фото любого предмета — и получите техническую иллюстрацию, где каждая деталь парит в воздухе отдельно. Как в каталоге запчастей, только без дизайнера.</p>
+      <div class="prompt-box">
+        <div class="prompt-label">Промпт</div>
+        <div class="prompt-text">«Сделай Exploded View. Разнеси детали в пространстве, чтобы была видна конструкция»</div>
+      </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="card">
+      <div class="card-num">07</div>
+      <span class="card-icon">📐</span>
+      <h2>Изометрия и 3D-визуалы</h2>
+      <p>Любое изображение — здания, предметы, техника, персонажи — можно превратить в стильную изометрическую сцену. Также работает для упаковки: схема коробки → объёмный макет для презентации.</p>
+      <div class="prompt-box">
+        <div class="prompt-label">Промпт — объект</div>
+        <div class="prompt-text">«Сделай изображение изометрическим»</div>
+      </div>
+      <br>
+      <div class="prompt-box">
+        <div class="prompt-label">Промпт — упаковка</div>
+        <div class="prompt-text">«Покажи эту упаковку как изометрический 3D макап. Сохрани форму, брендинг и материалы»</div>
+      </div>
+    </div>
+
+    <!-- 8 -->
+    <div class="card">
+      <div class="card-num">08</div>
+      <span class="card-icon">📱</span>
+      <h2>UI/UX-дизайн по описанию</h2>
+      <p>Словами опишите интерфейс — и получите готовый экран мобильного приложения или веб-страницы. Удобно для быстрого прототипа, концепта или визуального референса.</p>
+      <div class="prompt-box">
+        <div class="prompt-label">Промпт — мобильное приложение</div>
+        <div class="prompt-text">«Создай экран мобильного музыкального приложения. Тёмный режим, крупные карточки плейлистов, блок с рекомендациями, нижняя навигация, стильный премиальный интерфейс»</div>
+      </div>
+      <br>
+      <div class="prompt-box">
+        <div class="prompt-label">Промпт — страница товара</div>
+        <div class="prompt-text">«Создай страницу карточки товара для интернет-магазина кроссовок: галерея, название, цена, характеристики, цвета, кнопки и блок похожих товаров»</div>
+      </div>
+    </div>
+
+    <!-- 9 -->
+    <div class="card">
+      <div class="card-num">09</div>
+      <span class="card-icon">📊</span>
+      <h2>Инфографика и обучающие иллюстрации</h2>
+      <p>Нанобанана создаёт визуалы, которые объясняют: схемы, пошаговые инфографики, анатомические иллюстрации, процессы. Подходит для постов, презентаций и обучающих материалов.</p>
+      <div class="prompt-box">
+        <div class="prompt-label">Промпт — иллюстрация</div>
+        <div class="prompt-text">«Создай анатомическую иллюстрацию человеческого глаза в разрезе с подписями: светлый фон, реалистичный образовательный постер»</div>
+      </div>
+      <br>
+      <div class="prompt-box">
+        <div class="prompt-label">Промпт — инфографика-процесс</div>
+        <div class="prompt-text">«Создай инфографику "Путь кофе от ягоды до чашки". Шесть этапов, стрелки, подписи, ярко и аккуратно»</div>
+      </div>
+    </div>
+
+    <!-- 10 -->
+    <div class="card">
+      <div class="card-num">10</div>
+      <span class="card-icon">🎬</span>
+      <h2>Слияние нескольких изображений</h2>
+      <p>Нанобанана собирает новый кадр из нескольких референсов: вписывает вас в кадр фильма, объединяет фото с локацией, создаёт гибриды объектов. Результат — не монтаж, а полноценный арт.</p>
+      <div class="prompt-box">
+        <div class="prompt-label">Промпт — вписать в сцену</div>
+        <div class="prompt-text">«Органично впиши меня в эту сцену. Соблюди свет, цвет и общую атмосферу»</div>
+      </div>
+      <br>
+      <div class="prompt-box">
+        <div class="prompt-label">Промпт — объединить несколько фото</div>
+        <div class="prompt-text">«Объедини три изображения в одну фэшн-сцену. Посади человека в машину, добавь рядом леопарда. Сохрани гламурную атмосферу, максимальный фотореализм»</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="footer-note">
+  <p>Для большинства задач не нужен сложный Промпт.<br>
+  Достаточно <strong>просто и понятно объяснить, что хотите получить</strong> — почти как объясняли бы это человеку.</p>
+</div>
+
+</body>
+</html>
